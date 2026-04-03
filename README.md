@@ -366,3 +366,74 @@ Recommended telemetry:
 - Active voice sessions.
 
 
+
+## Forecasting for Voice Agent Operations
+
+This project can also be extended with **time-series forecasting** to improve operational readiness for voice-based scheduling systems.
+
+### Why forecasting matters in voice agents
+
+Voice agents do more than answer requests in real time.  
+They also generate operational signals that help teams prepare for future demand.
+
+With historical voice traffic data, the platform can forecast:
+
+- Call volume by hour, day, and week.
+- Peak traffic windows for staffing readiness.
+- Appointment booking surges by campaign, clinic, or provider.
+- Retry / transfer spikes that may signal system friction.
+- Infrastructure demand for speech, LLM, and telephony workloads.
+
+### Example business value
+
+- Predict busy hours and route overflow traffic before queues increase.
+- Schedule human support coverage more accurately.
+- Pre-scale backend services for expected spikes.
+- Detect abnormal traffic patterns early.
+- Improve SLA adherence for real-time scheduling workflows.
+
+### Proposed forecasting architecture
+
+```mermaid
+flowchart TD
+    A[Voice Calls / Sessions] --> B[Speech Pipeline or Realtime Audio]
+    B --> C[Conversation Logs + Booking Events]
+    C --> D[Time-Series Feature Store]
+    D --> E[Forecasting Models]
+    E --> F[Predicted Call Volume / Traffic Load]
+    F --> G[Staffing Planner]
+    F --> H[Autoscaling Rules]
+    F --> I[Queue / Overflow Routing]
+    F --> J[Ops Dashboard]
+```
+
+### Forecasting use cases
+
+| Forecast Type | Input Data | Output | Operational Action |
+|---|---|---|---|
+| Call-volume forecast | Historical sessions, timestamps, weekday/hour patterns | Expected call count | Staff planning |
+| Booking-demand forecast | Appointment requests by provider/location | Expected booking load | Slot management |
+| Transfer-rate forecast | Escalation history, failed intents, retries | Transfer probability | Add human support |
+| Latency-demand forecast | Concurrent sessions, speech + LLM timings | Infra pressure estimate | Pre-scale services |
+
+### Suggested data signals
+
+Useful signals for forecasting include:
+
+- call timestamp,
+- session duration,
+- channel,
+- booking vs cancellation intent,
+- provider or department,
+- transfer count,
+- failed auth attempts,
+- speech latency,
+- LLM latency,
+- tool-call failures,
+- holiday and campaign indicators.
+
+### Operational impact
+
+By adding forecasting, the voice agent becomes not just a conversational interface, but also an **AI-assisted operations system** for workforce planning, traffic preparedness, and service reliability.
+
+
