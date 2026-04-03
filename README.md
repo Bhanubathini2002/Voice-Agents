@@ -10,33 +10,6 @@ An Azure-first voice agent for appointment scheduling with secure user authentic
 
 This repository is designed for production-oriented implementations where authentication, business rules, scheduling integrity, and observability stay in the backend.
 
-***
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Use Cases](#use-cases)
-- [Architecture Options](#architecture-options)
-  - [Option 1: Direct Audio Model](#option-1-direct-audio-model)
-  - [Option 2: STT -> LLM -> TTS Pipeline](#option-2-stt---llm---tts-pipeline)
-- [Azure Services](#azure-services)
-- [Core Features](#core-features)
-- [Authentication](#authentication)
-- [Database Design](#database-design)
-- [API Design](#api-design)
-- [End-to-End Flows](#end-to-end-flows)
-- [Project Structure](#project-structure)
-- [Environment Variables](#environment-variables)
-- [Security Considerations](#security-considerations)
-- [Observability](#observability)
-- [Deployment on Azure](#deployment-on-azure)
-- [When to Choose Each Option](#when-to-choose-each-option)
-- [Future Enhancements](#future-enhancements)
-
-***
-
-## Overview
-
 This project provides a voice-enabled appointment scheduler that can:
 
 - Register and authenticate users.
